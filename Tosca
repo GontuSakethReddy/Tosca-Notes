@@ -304,6 +304,7 @@ Character - the kind of instance we are dealing with ->
 valid - we do not expect an error to occur
 invalid - this should result an error (we expect an error msg)
 StraightThrough - the path through the application with the least dependencies
+The primary, most frequently used business flow with the fewest dependencies.
 	
    we can change character by doing toggle character.
 
@@ -351,3 +352,122 @@ This can also be done within an existing set of Attributes.
 
 At each level you will need to ensure that there are no missing values.
 This is valid for both lower levels and the test sheet level.
+
+Best Practices -> for setting up testsheet in the test case design.
+
+
+when you begin to create multiple testsheets in tosca you should consider reusability of data from testsheets.
+
+this mean converting any attribute structure's form tessheets that will be used again into classes.
+
+these classes can then be amended either immediately or during the course of project to include all necessary data variations.
+
+we can also use given when then structure. for a test
+
+use short comprehensible test case names
+
+create instances that describes the test focus.
+
+use characters to mark instances an StraightThrough, valid, invalid.
+
+expand attributes which require more detailed info
+
+use comprehensible attribute and instance names.
+
+check the whole testsheet for readability.
+----------------------------------------------------------------------------
+
+Automatic generation of instances -> how to automatically generate instances in test sheets.
+To generate entire test data sets using defined attributes and instances.
+
+creating data combinations can be done automatically.
+if we focus on a particular level within a testsheet we can instantly combine all structural elements below that particular level to create instances using the selected combination method.
+
+to combine at lower level. we must focus on the attribute on which the instance should be created. To generate instances automatically on this level you need to create an empty instance folder.
+
+this is because the lower attributes being combined will automatically combine in the next highest instance folder
+
+how to generate instances on lower level and at testsheet level ??
+---------------------------------------------------------------------------------------------------------------------
+TDS - 2
+
+Testcase Design structures testcases strategically to include all different variants for the SUT
+some static and non-consumable data.
+
+Test Data Service acts as a data repository, where data can be stored, retrieved and updated and its status easily viewed by multiple people.
+stores consumable and dynamic data(regularly changes and can be only be used once and by one machine at a time)
+
+Test Data is any kind of information fed into the application (ex username, pass).
+
+2 main challenges
+-acquiring specific data
+	when working with complex database structure you will need to use specific test data this external data might not be available in your sut
+
+Test Data service can be used to easily generate necessary test data or store and adjust available test data.
+
+-confirming test data is efficiently tracked.
+	if one testcase consumes or adjusts test data it is important that inaccurate old or consumed data is not reused in another testcase.
+----------------------------------------------------------------------------------------------------------
+
+how Test Data Service works
+
+TDS is a server based application which uses a web-based portal to display test data in table like structure.
+the web page is called test data management page or test data object viewer.
+there will be test records in the TDS. there will be a status coloumn specifies what state the data is in after a test case has been executed.
+
+How are all these data entries and columns generated in TDS repo ?
+To archive this a connection must be established between tosca commander and test data service through installation and configuration.
+
+once communication has been setup a series of test cases are created in tosca.
+
+
+basic definitions of TDS
+
+how TDS is used with Tosca commander
+
+Stateful Test Data Management
+---------------------------------------------------------------------------------------------------------
+how to install tosca server and the test data services(TDS) repository.
+
+need go install the server with the same version of commander.
+need to open the server in the localhost. The test data management page will open.
+and we need to create a repository in it.
+now we need to establish connection between tosca commander and the tosca server.
+this requires defining the test data services configurations in tosca commander.
+In test configuration folder we need to specify the TestDataEndpoint, and TestDataRepository.
+after they are defined we need to drag and drop them onto the relevant folders where those parameters will apply.(on to testcase and the execution list forlders)
+
+
+access test data management page
+
+create TDS repository.
+
+select and define a database type for the TDS repository
+
+Create TestDataService Configuration in tosca.
+
+Retrieving and Updating Test Records through TDS
+how to 
+retrive test records from the TDS
+update test records in the TDS
+Move test records to a different TDS type
+Use the expression {TD[]} to retrieve test records.
+
+to update test records first you must find/retrieve the test record and then perform an update
+
+enter data from the tds repository into the demowebshop using the {TD[]} expression
+
+move used test records to different TDS type.
+---------------------------------------------------------------------------------------------------
+understand how to create find, update test records using the test data expert module.
+
+understand the use of Read Only feature
+
+delete records and Delete Type using the TestData Expert Module.
+-----------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
