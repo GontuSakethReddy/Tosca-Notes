@@ -1,0 +1,287 @@
+1. Create PO & Save
+2. Add New or Existing Line Items
+3. Post PO
+4. Create Shipment
+5. Create Receipt
+6. Add Freight Bill
+7. Receive the items through Retail Receiving Carton/ Retail Receiving Unloading
+8. Move the Items received from Receiving Area to Reserve through Pallet Putaway (OMS Lite)
+9. Verify Transaction History
+10. Create partial or full demand to stores using Maintain Retail Allocation
+11. Generate Pull using Reserve Pull Management
+12. Pull the items physically from Reserved to SIT (Staging Bin) using Reserve Pull (OMS Lite)
+13. Move the items physically from SIT (Staging BIN) to Workstation through Processing Area (OMS Lite)
+14. Process the items, Print item & cart labels using Retail Transfer Processing 
+15. Trouble the items in Retail Transfer Processing if there is any issues in the item and move it to Trouble BIN
+16. Move the items physically from Store Cart to Store Box using Cart (OMS Lite)
+17. Move the items physically from Store Box to Store Pallet using Pallet (OMS Lite)
+18. Receive the items in the store using Retail Receiving Store
+
+PO creation:
+
+3 types of PO's
+
+. Retail chain
+. Regional
+. Web PO
+
+
+for fulfilment center   (FC) we create Web PO
+for Distribution Center (DC) we create Chain & Regional
+
+Retail chain PO creation
+
+Go to Maintain -> PO processing -> Maintain Po
+
+click TAB and fill PO information
+
+Ladder plan Month - date when you want the order to receive to the DC
+
+We need to fill PO header Information contains -> PO date, Buyer, Merch Assistant
+
+In channel -> we have Retail, Web, Both (options)
+
+Regional/Chain -> 2 options
+
+	chain -> Ashville / Cheyenne (2 facilities) chain has 2 facilities options.
+
+	Regional -> we don't get any options to choose, system will automatically perform some calculations and allots some units to Cheyenne & Ashville.
+
+As we create Web PO for fulfilment center and there is only one FC, When we select Web PO then the facility will be automatically be Cheyenne.
+we cant create Web PO for Ashville.
+
+if PO number starts with C its a chain PO
+if PO number starts with R its a Retail PO
+
+------------------------------------------
+And we need to add a style for the PO
+Go to lines -> Add new style
+select a Style code
+
+In style description -> we need to search for .99 price
+
+and after selecting the style we need to select the property of the style like color, size
+-------------------------------------------
+creating new style.
+If the vendor has a new product we need to create a new style
+
+before posting order status -> open order in progress
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+Shipment
+
+Now order has been places and vendor will ship it.
+
+Maintain -> Receiving -> Maintain Shipment
+
+we need to enter date shipment -> date when vendor has started the shipment
+
+doc date -> when it arrived to DC
+
+and select carrier info
+
+and add new receipt (add po to the shipment) vendor po should be same for a shipment
+
+and need to add feit bill for the receipts created.
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+Receiving to Inventory
+
+Go to Maintain -> Receiving -> Retail Receiving Unloading
+
+We need to enter the Receipt Code / PO Code / Shipment Code / Receiving Pallet Code (any one)
+
+After entering the either of the codes, the screen will show the details of the PO, Receipt code
+
+we need to create a Pallet code for each Receipt  -> it askes how many pallets we want to create, and location [a DC has multiple Receiving Locations]
+
+and a pallet label will be created. on the right hand side we can see the created pallet details.
+
+click on view/Edit button in the created pallet
+
+we need to assign carton, case, master packs to each pallet.
+
+for every STYLE there will be a Processing Type  -> one pallet can only have one type of Processing Type.
+
+after assigning the number of case ,master, carton click on Finalize Receipt
+
+PSW ->
+
+and next confirm the pallets ->  (laid up) -> Finalize All Pallets
+
+confirm pallet -> Finalize All Pallets
+
+In PO if we have 100 units. while in receiving there are excess units ( this scenario is called over receiving) -> in this case it asks for the supervisor login.
+user -> OverReciverApprover
+pass -> 123456
+
+After receiving order is finalized OMS creates a code starting with CC - for all the further transaction we use this generated code.
+
+Inquire -> fulfillment -> Transaction history Advance
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Now we need to move items to Reserve
+
+Receiving Bin to Reserve process is called Put away.
+
+we do put away using OMS Lite.
+
+in oms lite -> Reserves -> Pallet Putaway and we need to enter the pallet code. we use the CC code -> and next we need to enter to which bin we need to send the pallet. the bin number.
+
+after putaway was successful in the transaction history a new transaction will be reflected.
+
+inquire ->
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Maintain Product Bins -> here we can see all the case, master pack, carton and pallets stored in bin.
+
+maintain -> Inventory -> maintain product style - if we give product code, it will display all the style info
+
+Inquire -> fulfillment -> Transaction History Advanced
+
+we need to create demand
+Maintain -> Planning -> Maintain Retail Allocation
+
+fill ladder plan month, Facility
+
+And we need to fill the Department for the style. we can get these details form maintain product style page
+
+select the product. and the stores list will be displayed. Allocated units to each store as requirements.
+
+after that it will generate a allocation code, till now we did the allocation not demand.
+
+To create demand click on Create Transfers -> select dept -> click ok
+
+now we have successfully created demand for a style
+----------------------------------------------------
+
+now need to pull to SIT bin
+
+Maintain -> Fulfillment -> Reserve Pull Management(New)
+
+scroll down -> view pull filters -> pallet
+enter allocation type, Requesting store
+
+Reserve bin will have many pallets, each pallet contains style. and each pallet of different processing type.
+
+so based on demand we create filter telling which pallet we need. And them move them to SIT bin.
+
+now we done pull request.
+
+we do pull in OMS lite  -> Reserves -> select Pull
+here we can all the list of pull batches , we need to select the pull that we generated in the OMS
+
+and we need to enter the Pallet code that we need to pull [we sill be able to see the list of pallets that needs to be pulled]
+
+enter the pallet code and click enter then it will be gone to SIT bin
+
+we can see that in the transaction advance and manage product bin by entering the SIT bin code [sit code bin for Ahville - 0860Main]
+----------------------------------------------------
+
+now sit store in transit to staging bin is called Drop off
+
+Reserves -> Drop Off
+
+enter the pallet code that u want to drop off , click enter.
+
+then it will ask you to enter the staging bin code.(the destination)
+
+
+If there are 6 pallets, we pull 2 pallets and skip remaining, and when we are doing Drop Off even we enter one pallet code the system will drop off both the pallets which we pulled to staging bin.
+----------------------------------------------------
+
+now we move it from SIT bin to workstation is called Processing Move
+
+Retail Transfer -> Processing move
+
+enter pallet code that we want to move
+
+it asks for the destination (work station code)
+
+for work station code -> Inquire
+go to session information in OMS append machine name with PAWB + machine name.
+
+click on move.
+
+even in processing move we enter single pallet other pallets will also be moved.
+----------------------------------------------------
+
+26 aug
+
+now pallet is currently in work station. we need to process all the items and move to cart
+
+Maintain -> Retail -> Retail Transfer Processing
+
+we need to enter the pallet code in the Inventory Code Field
+
+once the pallet code is entered it shows all the case packs, master packs that are on that pallet
+
+click process -> it will print the labels
+
+and items will be moved to cart
+
+----
+
+and now we need to move items form cart to retail transfer box
+
+we need to print box labels -> choose destination (to which we want to send the inventory)
+
+it will print one box label
+
+
+now go to OMS Lite -> Retail Transfer -> Cart
+
+need to enter cart code and box code
+
+it will show all the items and case packs that are in the cart.
+
+now we need to move them to retail transfer box
+
+select each item and paste ->
+
+it asks how much quantity you need to move to retail transfer
+
+and the item code
+
+click submit now we have moved it the Retail Transfer Box
+
+---
+
+now items and case packs are in retail transfer box
+
+the retail transfer box needs to be put on a pallet.
+
+navigate to OMS -> retail transfer -> pallet
+
+enter Retail Transfer Box code
+
+and assign the pallet code.
+
+for that we need to generate a pallet code in OMS
+
+Maintain -> Retail -> Maintain Retail Transfer Pallet
+
+enter the store location click on save. now it will create a pallet code for that store.
+
+enter the generated pallet code in the OMS lite . click on transfer
+
+now retail transfer box has be moved on to a pallet
+
+---
+
+now this pallet will be sent to store, they will receive it .
+once they receive it they will give a confirmation to DC that we have received.
+
+that info should ne updated in the OMS
+
+In retail transfer receiving -> select the store -> search the pallet code that reached the store
+
+and enter a lading number (any unique number)
+
+fill the on truck date -> date when it was received the store
+
+and after updating the fields in the bottom, in the top enter the pallet code and click receive.
+------------------------------------------------
+
+Receiving in Legacy way.
